@@ -3,6 +3,48 @@
 `usage: ls [-ABCFGHLOPRSTUW@abcdefghiklmnopqrstuwx1] [file ...]`
 
 <details>
+  <summary>Mandatory part</summary>
+
+* **-l**
+
+Long format
+```
+user-pc% ls -l
+total 16
+drwx------   6 kcharla  2019   204 Feb 17 02:17 Applications
+drwxr-xr-x  22 kcharla  2019   748 Mar  9 03:12 Desktop
+-rw-r--r--   1 kcharla  2019   734 Oct 10 01:51 aliases
+...
+```
+* **-R**
+
+Recursive search
+```
+user-pc% ls -R 8.Init
+network	scripts	system
+
+8.Init/network:
+01	02a	02b	03	04	05	06	07	08	09	10 ...
+8.Init/scripts:
+01	02	03
+
+8.Init/system:
+01	02	03	04	05	06	07	08	09	10	11 ...
+```
+
+* **-a**
+  * all files
+
+* **-r**
+  * reversed
+
+* **-t**
+  * sort by time (uinstead of lexogrephical order)
+
+</details>
+
+
+<details>
   <summary>Original manual</summary>
 
 ```
