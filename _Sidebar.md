@@ -4,3 +4,5 @@
 
 ### ENGLISH VERSION ###
 * [Getting started](https://github.com/AlexeyBukin/ft_ls/wiki/Getting-started)
+* [Manual](https://github.com/AlexeyBukin/ft_ls/wiki/Manual)
+
