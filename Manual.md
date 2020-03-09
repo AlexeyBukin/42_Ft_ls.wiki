@@ -55,14 +55,14 @@ Sort by time (instead of alphabet)
 
 ```
 user-pc% ls -t
-0.GitHub_Projects	8.Init			5.FdF			6.Fractol		3.Get_Next_Line
+0.GitHub_Projects	8.Init			5.FdF			6.Fractol
 ```
 
 ***
 
-
+## Original manual
 <details>
-  <summary>Original manual</summary>
+  <summary>BSD General Commands Manual LS(1)</summary>
 
 ```
 
