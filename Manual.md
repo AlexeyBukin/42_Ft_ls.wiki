@@ -275,7 +275,7 @@ ENVIRONMENT
                      the width provided.  (See -C and -x.)
 
      LANG            The locale to use when determining the order of day and month
-                     in the long -l format output.  See environ(7) for more information.
+                     in the long -l format output. See environ(7) for more info.
 
      LSCOLORS        The value of this variable describes what color to use for
                      which attribute when colors are enabled with CLICOLOR.
