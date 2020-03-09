@@ -21,12 +21,12 @@ user-pc% ls -R 8.Init
 network	scripts	system
 
 8.Init/network:
-01	02a	02b	03	04	05	06	07	08	09	10 ...
+01	02a	02b	03	04	05	06	07	08	09 ...
 8.Init/scripts:
 01	02	03
 
 8.Init/system:
-01	02	03	04	05	06	07	08	09	10	11 ...
+01	02	03	04	05	06	07	08	09	10 ...
 ```
 
 * **-a**
@@ -35,16 +35,20 @@ All files
 
 ```
 user-pc% ls -a
-.						.fseventsd				.zshrc
-..						.gitconfig				Applications
-....						.idea					Desktop
-.CFUserTextEncoding				.lesshst				Documents
-.DS_Store					.local					Downloads
+.				.fseventsd		.zshrc
+..				.gitconfig		Applications
+....				.idea			Desktop
+.CFUserTextEncoding		.lesshst		Documents
+.DS_Store			.local			Downloads
 ```
 * **-r**
 
 Reversed order
 
+```
+user-pc% ls -r
+8.Init		7.Printf	6.Fractol	5.FdF
+```
 * **-t**
 
 Sort by time (instead of alphabet)
