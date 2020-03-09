@@ -215,8 +215,8 @@ The Long Format
            3.   The first of the following that applies:
 
                       S     If in the owner permissions, the file is not executable
-                            and set-user-ID mode is set.  If in the group
-                            permissions, the file is not executable and set-group-ID mode is set.
+                            and set-user-ID mode is set.  If in the group permissions,
+                            the file is not executable and set-group-ID mode is set.
 
                       s     If in the owner permissions, the file is executable
                             and set-user-ID mode is set.  If in the group permis-
@@ -224,8 +224,8 @@ The Long Format
 
                       x     The file is executable or the directory is searchable.
 
-                      -     The file is neither readable, writable, executable,
-                            nor set-user-ID nor set-group-ID mode, nor sticky.  (See below.)
+                      -     The file is neither readable, writable, executable, nor
+                set-user-ID nor set-group-ID mode, nor sticky.(See below.)
 
                 These next two apply only to the third character in the last group
                 (other permissions).
@@ -324,16 +324,18 @@ ENVIRONMENT
                      and default background for regular directories, black
                      foreground and red background for setuid executables, etc.
 
-     LS_COLWIDTHS    If this variable is set, it is considered to be a colon-delimited
-                     list of minimum column widths.  Unreasonable and
+     LS_COLWIDTHS    If this variable is set, it is considered to be a
+                     colon-delimited list of minimum column widths.  Unreasonable and
                      insufficient widths are ignored (thus zero signifies a dynamically
                      sized column).  Not all columns have changeable widths.
                      The fields are, in order: inode, block count, number of links,
                      user name, group name, flags, file size, file name.
 
-     TERM            The CLICOLOR functionality depends on a terminal type with color capabilities.
+     TERM            The CLICOLOR functionality depends on a terminal type with
+                     color capabilities.
 
-     TZ              The timezone to use when displaying dates.  See environ(7) for more information.
+     TZ              The timezone to use when displaying dates.  See environ(7)
+                     for more information.
 
 COMPATIBILITY
      The group field is now automatically included in the long listing
