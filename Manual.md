@@ -2,8 +2,7 @@
 
 `usage: ls [-ABCFGHLOPRSTUW@abcdefghiklmnopqrstuwx1] [file ...]`
 
-<details>
-  <summary>Mandatory part</summary>
+### Mandatory part
 
 * **-l**
 
@@ -56,7 +55,6 @@ Sort by time (instead of alphabet)
 user-pc% ls -t
 0.GitHub_Projects	8.Init			5.FdF			6.Fractol		3.Get_Next_Line
 ```
-</details>
 
 
 <details>
