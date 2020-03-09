@@ -177,20 +177,25 @@ The Long Format
      whose contents are displayed, the total number of 512-byte blocks used by the
      files in the directory is displayed on a line by itself, immediately before the
      information for the files in the directory.  If the file or directory has
-     extended attributes, the permissions field printed by the -l option is followed by a '@' character.  Oth-
-     erwise, if the file or directory has extended security information (such as an access control list), the permissions field printed
+     extended attributes, the permissions field printed by the -l option is followed
+     by a '@' character.  Otherwise, if the file or directory has extended security
+     information (such as an access control list), the permissions field printed
      by the -l option is followed by a '+' character.
 
-     If the modification time of the file is more than 6 months in the past or future, then the year of the last modification is dis-
-     played in place of the hour and minute fields.
+     If the modification time of the file is more than 6 months in the past or future,
+     then the year of the last modification is displayed in place of the hour
+     and minute fields.
 
-     If the owner or group names are not a known user or group name, or the -n option is given, the numeric ID's are displayed.
+     If the owner or group names are not a known user or group name, or the -n option
+     is given, the numeric ID's are displayed.
 
-     If the file is a character special or block special file, the major and minor device numbers for the file are displayed in the size
-     field.  If the file is a symbolic link, the pathname of the linked-to file is preceded by ``->''.
+     If the file is a character special or block special file, the major and minor
+     device numbers for the file are displayed in the size field.  If the file is
+     a symbolic link, the pathname of the linked-to file is preceded by ``->''.
 
-     The file mode printed under the -l option consists of the entry type, owner permissions, and group permissions.  The entry type
-     character describes the type of file, as follows:
+     The file mode printed under the -l option consists of the entry type,
+     owner permissions, and group permissions.  The entry type character describes
+     the type of file, as follows:
 
            b     Block special file.
            c     Character special file.
@@ -200,8 +205,8 @@ The Long Format
            p     FIFO.
            -     Regular file.
 
-     The next three fields are three characters each: owner permissions, group permissions, and other permissions.  Each field has three
-     character positions:
+     The next three fields are three characters each: owner permissions, group
+     permissions, and other permissions.  Each field has three character positions:
 
            1.   If r, the file is readable; if -, it is not readable.
 
@@ -209,22 +214,27 @@ The Long Format
 
            3.   The first of the following that applies:
 
-                      S     If in the owner permissions, the file is not executable and set-user-ID mode is set.  If in the group permis-
-                            sions, the file is not executable and set-group-ID mode is set.
+                      S     If in the owner permissions, the file is not executable
+                            and set-user-ID mode is set.  If in the group
+                            permissions, the file is not executable and set-group-ID mode is set.
 
-                      s     If in the owner permissions, the file is executable and set-user-ID mode is set.  If in the group permis-
+                      s     If in the owner permissions, the file is executable
+                            and set-user-ID mode is set.  If in the group permis-
                             sions, the file is executable and setgroup-ID mode is set.
 
                       x     The file is executable or the directory is searchable.
 
-                      -     The file is neither readable, writable, executable, nor set-user-ID nor set-group-ID mode, nor sticky.  (See
-                            below.)
+                      -     The file is neither readable, writable, executable,
+                            nor set-user-ID nor set-group-ID mode, nor sticky.  (See below.)
 
-                These next two apply only to the third character in the last group (other permissions).
+                These next two apply only to the third character in the last group
+                (other permissions).
 
-                      T     The sticky bit is set (mode 1000), but not execute or search permission.  (See chmod(1) or sticky(8).)
+                      T     The sticky bit is set (mode 1000), but not execute or
+                            search permission.  (See chmod(1) or sticky(8).)
 
-                      t     The sticky bit is set (mode 1000), and is searchable or executable.  (See chmod(1) or sticky(8).)
+                      t     The sticky bit is set (mode 1000), and is searchable
+                            or executable.  (See chmod(1) or sticky(8).)
 
 EXAMPLES
      The following is how to do an ls listing sorted by increasing size
@@ -237,30 +247,40 @@ DIAGNOSTICS
 ENVIRONMENT
      The following environment variables affect the execution of ls:
 
-     BLOCKSIZE       If the environment variable BLOCKSIZE is set, the block counts (see -s) will be displayed in units of that size
-                     block.
+     BLOCKSIZE       If the environment variable BLOCKSIZE is set, the block
+                     counts (see -s) will be displayed in units of that size block.
 
-     CLICOLOR        Use ANSI color sequences to distinguish file types.  See LSCOLORS below.  In addition to the file types mentioned in
-                     the -F option some extra attributes (setuid bit set, etc.) are also displayed.  The colorization is dependent on a
-                     terminal type with the proper termcap(5) capabilities.  The default ``cons25'' console has the proper capabilities,
-                     but to display the colors in an xterm(1), for example, the TERM variable must be set to ``xterm-color''.  Other ter-
-                     minal types may require similar adjustments.  Colorization is silently disabled if the output isn't directed to a
+     CLICOLOR        Use ANSI color sequences to distinguish file types. See
+                     LSCOLORS below.  In addition to the file types mentioned in
+                     the -F option some extra attributes (setuid bit set, etc.)
+                     are also displayed.  The colorization is dependent on a
+                     terminal type with the proper termcap(5) capabilities.
+                     The default ``cons25'' console has the proper capabilities,
+                     but to display the colors in an xterm(1), for example, the
+                     TERM variable must be set to ``xterm-color''.  Other ter-
+                     minal types may require similar adjustments.  Colorization
+                     is silently disabled if the output isn't directed to a
                      terminal unless the CLICOLOR_FORCE variable is defined.
 
-     CLICOLOR_FORCE  Color sequences are normally disabled if the output isn't directed to a terminal.  This can be overridden by setting
-                     this flag.  The TERM variable still needs to reference a color capable terminal however otherwise it is not possible
+     CLICOLOR_FORCE  Color sequences are normally disabled if the output isn't
+                     directed to a terminal.  This can be overridden by setting
+                     this flag.  The TERM variable still needs to reference a
+                     color capable terminal however otherwise it is not possible
                      to determine which color sequences to use.
 
-     COLUMNS         If this variable contains a string representing a decimal integer, it is used as the column position width for dis-
-                     playing multiple-text-column output.  The ls utility calculates how many pathname text columns to display based on
+     COLUMNS         If this variable contains a string representing a decimal
+                     integer, it is used as the column position width for dis-
+                     playing multiple-text-column output.  The ls utility calculates
+                     how many pathname text columns to display based on
                      the width provided.  (See -C and -x.)
 
-     LANG            The locale to use when determining the order of day and month in the long -l format output.  See environ(7) for more
-                     information.
+     LANG            The locale to use when determining the order of day and month
+                     in the long -l format output.  See environ(7) for more information.
 
-     LSCOLORS        The value of this variable describes what color to use for which attribute when colors are enabled with CLICOLOR.
-                     This string is a concatenation of pairs of the format fb, where f is the foreground color and b is the background
-                     color.
+     LSCOLORS        The value of this variable describes what color to use for
+                     which attribute when colors are enabled with CLICOLOR.
+                     This string is a concatenation of pairs of the format fb,
+                     where f is the foreground color and b is the background color.
 
                      The color designators are as follows:
 
@@ -282,7 +302,8 @@ ENVIRONMENT
                            H     bold light grey; looks like bright white
                            x     default foreground or background
 
-                     Note that the above are standard ANSI colors.  The actual display may differ depending on the color capabilities of
+                     Note that the above are standard ANSI colors.  The actual
+                     display may differ depending on the color capabilities of
                      the terminal in use.
 
                      The order of the attributes are as follows:
@@ -299,29 +320,37 @@ ENVIRONMENT
                            10.  directory writable to others, with sticky bit
                            11.  directory writable to others, without sticky bit
 
-                     The default is "exfxcxdxbxegedabagacad", i.e. blue foreground and default background for regular directories, black
+                     The default is "exfxcxdxbxegedabagacad", i.e. blue foreground
+                     and default background for regular directories, black
                      foreground and red background for setuid executables, etc.
 
-     LS_COLWIDTHS    If this variable is set, it is considered to be a colon-delimited list of minimum column widths.  Unreasonable and
-                     insufficient widths are ignored (thus zero signifies a dynamically sized column).  Not all columns have changeable
-                     widths.  The fields are, in order: inode, block count, number of links, user name, group name, flags, file size,
-                     file name.
+     LS_COLWIDTHS    If this variable is set, it is considered to be a colon-delimited
+                     list of minimum column widths.  Unreasonable and
+                     insufficient widths are ignored (thus zero signifies a dynamically
+                     sized column).  Not all columns have changeable widths.
+                     The fields are, in order: inode, block count, number of links,
+                     user name, group name, flags, file size, file name.
 
      TERM            The CLICOLOR functionality depends on a terminal type with color capabilities.
 
      TZ              The timezone to use when displaying dates.  See environ(7) for more information.
 
 COMPATIBILITY
-     The group field is now automatically included in the long listing for files in order to be compatible with the IEEE Std 1003.2
+     The group field is now automatically included in the long listing
+     for files in order to be compatible with the IEEE Std 1003.2
      (``POSIX.2'') specification.
 
 LEGACY DESCRIPTION
-     In legacy mode, the -f option does not turn on the -a option and the -g, -n, and -o options do not turn on the -l option.
+     In legacy mode, the -f option does not turn on the -a option and the -g,
+     -n, and -o options do not turn on the -l option.
 
-     Also, the -o option causes the file flags to be included in a long (-l) output; there is no -O option.
+     Also, the -o option causes the file flags to be included in a long (-l)
+     output; there is no -O option.
 
-     When -H is specified (and not overridden by -L or -P) and a file argument is a symlink that resolves to a non-directory file, the
-     output will reflect the nature of the link, rather than that of the file.  In legacy operation, the output will describe the file.
+     When -H is specified (and not overridden by -L or -P) and a file argument
+     is a symlink that resolves to a non-directory file, the output will
+     reflect the nature of the link, rather than that of the file.
+     In legacy operation, the output will describe the file.
 
      For more information about legacy mode, see compat(5).
 
@@ -335,50 +364,8 @@ HISTORY
      An ls command appeared in Version 1 AT&T UNIX.
 
 BUGS
-     To maintain backward compatibility, the relationships between the many options are quite complex.
-
-BSD                              May 19, 2002                              BSD
-(END)
-                           10.  directory writable to others, with sticky bit
-                           11.  directory writable to others, without sticky bit
-
-                     The default is "exfxcxdxbxegedabagacad", i.e. blue foreground and default background for regular directories, black
-                     foreground and red background for setuid executables, etc.
-
-     LS_COLWIDTHS    If this variable is set, it is considered to be a colon-delimited list of minimum column widths.  Unreasonable and
-                     insufficient widths are ignored (thus zero signifies a dynamically sized column).  Not all columns have changeable
-                     widths.  The fields are, in order: inode, block count, number of links, user name, group name, flags, file size,
-                     file name.
-
-     TERM            The CLICOLOR functionality depends on a terminal type with color capabilities.
-
-     TZ              The timezone to use when displaying dates.  See environ(7) for more information.
-
-COMPATIBILITY
-     The group field is now automatically included in the long listing for files in order to be compatible with the IEEE Std 1003.2
-     (``POSIX.2'') specification.
-
-LEGACY DESCRIPTION
-     In legacy mode, the -f option does not turn on the -a option and the -g, -n, and -o options do not turn on the -l option.
-
-     Also, the -o option causes the file flags to be included in a long (-l) output; there is no -O option.
-
-     When -H is specified (and not overridden by -L or -P) and a file argument is a symlink that resolves to a non-directory file, the
-     output will reflect the nature of the link, rather than that of the file.  In legacy operation, the output will describe the file.
-
-     For more information about legacy mode, see compat(5).
-
-SEE ALSO
-     chflags(1), chmod(1), sort(1), xterm(1), compat(5), termcap(5), symlink(7), sticky(8)
-
-STANDARDS
-     The ls utility conforms to IEEE Std 1003.1-2001 (``POSIX.1'').
-
-HISTORY
-     An ls command appeared in Version 1 AT&T UNIX.
-
-BUGS
-     To maintain backward compatibility, the relationships between the many options are quite complex.
+     To maintain backward compatibility, the relationships between the many options
+     are quite complex.
 
 BSD                              May 19, 2002                              BSD
 
