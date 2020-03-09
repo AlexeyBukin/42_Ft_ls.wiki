@@ -1,6 +1,6 @@
 ## Mandatory part
 
-`usage: ls [-ABCFGHLOPRSTUW@abcdefghiklmnopqrstuwx1] [file ...]`
+`usage: ls [-Ralrt] [файл ...]`
 
 * **-l**
 
