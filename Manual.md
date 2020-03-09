@@ -84,7 +84,8 @@ DESCRIPTION
              kilobytes, not blocks.  This option overrides the environment
              variable BLOCKSIZE.
 
-     -L      Follow all symbolic links to final target and list the file or directory the link references rather than the link itself.
+     -L      Follow all symbolic links to final target and list the file or
+             directory the link references rather than the link itself.
              This option cancels the -P option.
 
      -l      (The lowercase letter ``ell''.)  List in long format.  (See below.)
@@ -139,34 +140,44 @@ DESCRIPTION
      -U      Use time of file creation, instead of last modification for sorting
              (-t) or long output (-l).
 
-     -v      Force unedited printing of non-graphic characters; this is the default when output is not to a terminal.
+     -v      Force unedited printing of non-graphic characters; this is the
+             default when output is not to a terminal.
 
      -W      Display whiteouts when scanning directories.  (-S) flag).
 
-     -w      Force raw printing of non-printable characters.  This is the default when output is not to a terminal.
+     -w      Force raw printing of non-printable characters.  This is the default
+             when output is not to a terminal.
 
-     -x      The same as -C, except that the multi-column output is produced with entries sorted across, rather than down, the columns.
+     -x      The same as -C, except that the multi-column output is produced with
+             entries sorted across, rather than down, the columns.
 
-    The -1, -C, -x, and -l options all override each other; the last one specified determines the format used.
+     The -1, -C, -x, and -l options all override each other; the last one specified
+     determines the format used.
 
-     The -c and -u options override each other; the last one specified determines the file time used.
+     The -c and -u options override each other; the last one specified determines
+     the file time used.
 
-     The -B, -b, -w, and -q options all override each other; the last one specified determines the format used for non-printable charac-
-     ters.
+     The -B, -b, -w, and -q options all override each other; the last one specified
+     determines the format used for non-printable characters.
 
-     The -H, -L and -P options all override each other (either partially or fully); they are applied in the order specified.
+     The -H, -L and -P options all override each other (either partially or fully);
+     they are applied in the order specified.
 
-     By default, ls lists one entry per line to standard output; the exceptions are to terminals or when the -C or -x options are speci-
-     fied.
+     By default, ls lists one entry per line to standard output; the exceptions are
+     to terminals or when the -C or -x options are specified.
 
-     File information is displayed with one or more <blank>s separating the information associated with the -i, -s, and -l options.
+     File information is displayed with one or more <blank>s separating the
+     information associated with the -i, -s, and -l options.
 
 The Long Format
-     If the -l option is given, the following information is displayed for each file: file mode, number of links, owner name, group name,
-     number of bytes in the file, abbreviated month, day-of-month file was last modified, hour file last modified, minute file last modi-
-     fied, and the pathname.  In addition, for each directory whose contents are displayed, the total number of 512-byte blocks used by
-     the files in the directory is displayed on a line by itself, immediately before the information for the files in the directory.  If
-     the file or directory has extended attributes, the permissions field printed by the -l option is followed by a '@' character.  Oth-
+     If the -l option is given, the following information is displayed for each file:
+     file mode, number of links, owner name, group name, number of bytes in the file,
+     abbreviated month, day-of-month file was last modified, hour file last modified,
+     minute file last modified, and the pathname.  In addition, for each directory
+     whose contents are displayed, the total number of 512-byte blocks used by the
+     files in the directory is displayed on a line by itself, immediately before the
+     information for the files in the directory.  If the file or directory has
+     extended attributes, the permissions field printed by the -l option is followed by a '@' character.  Oth-
      erwise, if the file or directory has extended security information (such as an access control list), the permissions field printed
      by the -l option is followed by a '+' character.
 
@@ -285,6 +296,49 @@ ENVIRONMENT
                            7.   character special
                            8.   executable with setuid bit set
                            9.   executable with setgid bit set
+                           10.  directory writable to others, with sticky bit
+                           11.  directory writable to others, without sticky bit
+
+                     The default is "exfxcxdxbxegedabagacad", i.e. blue foreground and default background for regular directories, black
+                     foreground and red background for setuid executables, etc.
+
+     LS_COLWIDTHS    If this variable is set, it is considered to be a colon-delimited list of minimum column widths.  Unreasonable and
+                     insufficient widths are ignored (thus zero signifies a dynamically sized column).  Not all columns have changeable
+                     widths.  The fields are, in order: inode, block count, number of links, user name, group name, flags, file size,
+                     file name.
+
+     TERM            The CLICOLOR functionality depends on a terminal type with color capabilities.
+
+     TZ              The timezone to use when displaying dates.  See environ(7) for more information.
+
+COMPATIBILITY
+     The group field is now automatically included in the long listing for files in order to be compatible with the IEEE Std 1003.2
+     (``POSIX.2'') specification.
+
+LEGACY DESCRIPTION
+     In legacy mode, the -f option does not turn on the -a option and the -g, -n, and -o options do not turn on the -l option.
+
+     Also, the -o option causes the file flags to be included in a long (-l) output; there is no -O option.
+
+     When -H is specified (and not overridden by -L or -P) and a file argument is a symlink that resolves to a non-directory file, the
+     output will reflect the nature of the link, rather than that of the file.  In legacy operation, the output will describe the file.
+
+     For more information about legacy mode, see compat(5).
+
+SEE ALSO
+     chflags(1), chmod(1), sort(1), xterm(1), compat(5), termcap(5), symlink(7), sticky(8)
+
+STANDARDS
+     The ls utility conforms to IEEE Std 1003.1-2001 (``POSIX.1'').
+
+HISTORY
+     An ls command appeared in Version 1 AT&T UNIX.
+
+BUGS
+     To maintain backward compatibility, the relationships between the many options are quite complex.
+
+BSD                              May 19, 2002                              BSD
+(END)
                            10.  directory writable to others, with sticky bit
                            11.  directory writable to others, without sticky bit
 
