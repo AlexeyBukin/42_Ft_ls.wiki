@@ -1,8 +1,6 @@
-## Manual for ft_ls
+## Mandatory part
 
 `usage: ls [-ABCFGHLOPRSTUW@abcdefghiklmnopqrstuwx1] [file ...]`
-
-### Mandatory part
 
 * **-l**
 
