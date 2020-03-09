@@ -54,6 +54,8 @@ user-pc% ls -t
 0.GitHub_Projects	8.Init			5.FdF			6.Fractol		3.Get_Next_Line
 ```
 
+***
+
 
 <details>
   <summary>Original manual</summary>
