@@ -33,14 +33,29 @@ network	scripts	system
 ```
 
 * **-a**
-  * all files
 
+All files
+
+```
+user-pc% ls -a
+.						.fseventsd				.zshrc
+..						.gitconfig				Applications
+....						.idea					Desktop
+.CFUserTextEncoding				.lesshst				Documents
+.DS_Store					.local					Downloads
+```
 * **-r**
-  * reversed
+
+Reversed order
 
 * **-t**
-  * sort by time (uinstead of lexogrephical order)
 
+Sort by time (instead of alphabet)
+
+```
+user-pc% ls -t
+0.GitHub_Projects	8.Init			5.FdF			6.Fractol		3.Get_Next_Line
+```
 </details>
 
 
