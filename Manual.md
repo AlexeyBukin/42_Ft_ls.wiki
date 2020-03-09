@@ -325,11 +325,11 @@ ENVIRONMENT
                      foreground and red background for setuid executables, etc.
 
      LS_COLWIDTHS    If this variable is set, it is considered to be a
-                     colon-delimited list of minimum column widths.  Unreasonable and
-                     insufficient widths are ignored (thus zero signifies a dynamically
-                     sized column).  Not all columns have changeable widths.
-                     The fields are, in order: inode, block count, number of links,
-                     user name, group name, flags, file size, file name.
+                     colon-delimited list of minimum column widths. Unreasonable
+                     and insufficient widths are ignored (thus zero signifies a
+                     dynamically sized column).  Not all columns have changeable
+                     widths. The fields are, in order: inode, block count, number
+                     of links, user name, group name, flags, file size, file name.
 
      TERM            The CLICOLOR functionality depends on a terminal type with
                      color capabilities.
@@ -357,7 +357,8 @@ LEGACY DESCRIPTION
      For more information about legacy mode, see compat(5).
 
 SEE ALSO
-     chflags(1), chmod(1), sort(1), xterm(1), compat(5), termcap(5), symlink(7), sticky(8)
+     chflags(1), chmod(1), sort(1), xterm(1), compat(5), termcap(5),
+     symlink(7), sticky(8)
 
 STANDARDS
      The ls utility conforms to IEEE Std 1003.1-2001 (``POSIX.1'').
